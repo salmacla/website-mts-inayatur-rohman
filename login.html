@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Login Portal Digital MTs Unggulan Inayatur Rohman">
+  <title>Masuk | MTs Unggulan Inayatur Rohman</title><link rel="stylesheet" href="style.css">
+</head>
+<body class="login-page">
+  <main class="login-screen">
+    <div class="login-decoration login-decoration-one"></div><div class="login-decoration login-decoration-two"></div>
+    <section class="login-card login-card-emis" aria-labelledby="loginTitle">
+      <div class="login-brand-row"><img src="assets/logo-madrasah.png" alt="Logo MTs Unggulan Inayatur Rohman"></div>
+      <div class="login-school-name">MTs UNGGULAN<br>INAYATUR ROHMAN</div>
+      <div class="login-school-caption">PORTAL DIGITAL MADRASAH</div>
+      <div class="login-divider"></div>
+      <h1 id="loginTitle">Selamat Datang</h1>
+      <p class="login-intro">Silakan masuk menggunakan akun madrasah Anda.</p>
+      <form id="loginForm" class="login-form">
+        <label for="username">Username / Email</label>
+        <input id="username" type="text" autocomplete="username" required placeholder="Masukkan username atau email">
+        <label for="password">Kata Sandi</label>
+        <div class="password-field login-password-field">
+          <input id="password" type="password" autocomplete="current-password" required placeholder="Masukkan kata sandi">
+          <button class="password-toggle" type="button" data-password-toggle="password" aria-label="Tampilkan kata sandi" aria-pressed="false">Lihat</button>
+        </div>
+        <button class="btn btn-primary full-width login-submit" type="submit">MASUK</button>
+        <p class="form-message" id="loginMessage" role="status" aria-live="polite"></p>
+      </form>
+      <p class="login-help">Gunakan akun yang diberikan oleh Admin Madrasah. Jika mengalami kendala saat masuk, silakan hubungi Admin.</p>
+      <a class="login-back-link" href="index.html">← Kembali ke Beranda</a>
+    </section>
+    <div class="login-footer">© <span id="year"></span> MTs Unggulan Inayatur Rohman · Jember</div>
+  </main>
+   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
