@@ -28,7 +28,7 @@
 
 /* Login page: desain khusus terinspirasi tata letak portal layanan */
 body.login-page{margin:0;min-height:100vh;background:#087e78;font-family:Nunito,Arial,sans-serif}
-.login-screen{min-height:100vh;position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;padding:38px 18px 72px;overflow:hidden;background:linear-gradient(135deg,rgba(4,91,91,.88),rgba(18,153,139,.78)),url('assets/gedung-madrasah.jpg') center/cover no-repeat}
+.login-screen{min-height:100vh;position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;padding:38px 18px 72px;overflow:hidden;background:linear-gradient(135deg,rgba(4,91,91,.88),rgba(18,153,139,.78)),url('gedung-madrasah.jpg') center/cover no-repeat}
 .login-screen:before,.login-screen:after{content:"";position:absolute;z-index:-1;border:1px solid rgba(255,255,255,.16);border-radius:50%;width:520px;height:520px}
 .login-screen:before{left:-230px;top:-250px;box-shadow:0 0 0 35px rgba(255,255,255,.035),0 0 0 75px rgba(255,255,255,.025)}
 .login-screen:after{right:-260px;bottom:-300px;width:650px;height:650px;box-shadow:0 0 0 35px rgba(255,255,255,.035),0 0 0 75px rgba(255,255,255,.025)}
