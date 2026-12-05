@@ -1,0 +1,11 @@
+ASSET GAMBAR WEBSITE MTs UNGGULAN INAYATUR ROHMAN
+
+Masukkan dua gambar resmi ke folder assets ini:
+1. logo-madrasah.png
+   Logo resmi MTs Unggulan Inayatur Rohman (PNG transparan disarankan).
+2. gedung-madrasah.jpg
+   Foto asli gedung MTs Unggulan Inayatur Rohman (landscape disarankan).
+
+Nama file harus sama persis agar gambar otomatis tampil.
+Logo yang bertuliskan "MI Inayatur Rohman" tidak dipasang karena belum terkonfirmasi
+sebagai logo resmi MTs. Gunakan logo resmi MTs yang benar.
