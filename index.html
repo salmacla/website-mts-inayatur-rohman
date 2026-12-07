@@ -13,7 +13,7 @@
 
 <header class="site-header">
     <a href="index.html" class="brand">
-        <img src="logo-madrasah.png" alt="Logo Madrasah" class="brand-logo">
+        <img src="assets/logo-madrasah.png" alt="Logo Madrasah" class="brand-logo">
         <span>
             <strong>MTs UNGGULAN<br>INAYATUR ROHMAN</strong>
             <small>Madrasah Unggul, Islami dan Berprestasi</small>
@@ -29,7 +29,7 @@
         <a href="kelembagaan.html">Kelembagaan</a>
         <a href="asesmen.html">Asesmen</a>
         <a href="pkkm.html">PKKM</a>
-        <a href="elearning.html">E-Learning</a>
+        <a href="spmb.html">SPMB</a><a href="elearning.html">E-Learning</a>
         <a href="informasi.html">Informasi</a>
         <a href="kontak.html">Kontak</a>
     </nav>
@@ -116,35 +116,10 @@
     </section>
 
     <!-- SAMBUTAN KEPALA MADRASAH -->
-    <section class="section welcome-section">
-        <div class="section-heading">
-            <span class="eyebrow">SAMBUTAN</span>
-            <h2>Selamat Datang di Website Madrasah</h2>
-        </div>
-
-        <div class="welcome-content">
-            <img src="assets/kepala-madrasah.jpg"
-                 alt="Kepala Madrasah"
-                 onerror="this.style.display='none'">
-
-            <div>
-                <h3>Assalamu'alaikum Warahmatullahi Wabarakatuh</h3>
-                <p>
-                    Selamat datang di website resmi MTs Unggulan
-                    Inayatur Rohman. Website ini menjadi sarana
-                    informasi, komunikasi, dan publikasi kegiatan
-                    madrasah bagi peserta didik, orang tua, guru,
-                    serta masyarakat.
-                </p>
-                <p>
-                    Semoga website ini dapat mendukung peningkatan
-                    mutu pendidikan dan pelayanan informasi madrasah.
-                </p>
-                <strong>Kepala Madrasah</strong>
-                <p>Azizatul Khoiriyah, S.Kom</p>
-            </div>
-        </div>
-    </section>
+    <section class="section welcome-section" id="welcomeSection">
+ <div class="section-heading"><span class="eyebrow">SAMBUTAN</span><h2 id="welcomeHeading">Sambutan Kepala Madrasah</h2></div>
+ <div class="welcome-content"><img id="welcomeImage" src="assets/logo-madrasah.png" alt="Kepala Madrasah"><div><h3 id="welcomeNamePublic">Azizatul Khoiriyah, S.Kom</h3><p id="welcomeTextPublic">Selamat datang di website resmi MTs Unggulan Inayatur Rohman. Website ini menjadi sarana informasi, komunikasi, dan publikasi kegiatan madrasah bagi peserta didik, orang tua, guru, serta masyarakat.</p></div></div>
+</section>
 
     <!-- PROFIL SINGKAT -->
     <section class="section profile-section">
@@ -155,7 +130,7 @@
         </div>
 
         <div class="profile-content">
-            <img src="gedung-madrasah.jpg" alt="Gedung Madrasah">
+            <img src="assets/gedung-madrasah.jpg" alt="Gedung Madrasah">
             <div>
                 <h3>MTs Unggulan Inayatur Rohman</h3>
                 <p>
@@ -170,75 +145,22 @@
     </section>
 
     <!-- STATISTIK -->
-    <section class="section stats-section">
-        <div class="section-heading">
-            <span class="eyebrow">MADRASAH DALAM ANGKA</span>
-            <h2>Informasi Madrasah</h2>
-        </div>
-
-        <div class="stats-grid">
-            <div class="stat-card">
-                <h2>MTs</h2>
-                <p>Jenjang Pendidikan</p>
-            </div>
-            <div class="stat-card">
-                <h2>VII–IX</h2>
-                <p>Tingkat Kelas</p>
-            </div>
-            <div class="stat-card">
-                <h2>Islam</h2>
-                <p>Nilai Pendidikan</p>
-            </div>
-            <div class="stat-card">
-                <h2>Jember</h2>
-                <p>Lokasi Madrasah</p>
-            </div>
-        </div>
-    </section>
+    <section class="section stats-section" id="statisticsSection">
+ <div class="section-heading"><span class="eyebrow">MADRASAH DALAM ANGKA</span><h2>Informasi Madrasah</h2></div>
+ <div class="stats-grid" id="homeStatistics"><p class="muted">Data madrasah akan ditampilkan di sini.</p></div>
+</section>
 
     <!-- BERITA DAN INFORMASI -->
-    <section class="section news-section">
-        <div class="section-heading">
-            <span class="eyebrow">INFORMASI TERBARU</span>
-            <h2>Berita dan Pengumuman</h2>
-            <p>Informasi kegiatan dan pengumuman madrasah.</p>
-        </div>
+    <section class="section news-section" id="newsSection">
+ <div class="section-heading"><span class="eyebrow">INFORMASI TERBARU</span><h2>Berita dan Pengumuman</h2><p>Informasi kegiatan dan pengumuman madrasah.</p></div>
+ <div class="news-grid" id="homeNews"><p class="muted">Memuat berita dan pengumuman...</p></div>
+ <div class="center-button"><a href="informasi.html" class="btn btn-gold">Lihat Informasi</a></div>
+</section>
 
-        <div class="news-grid">
-            <article class="news-card">
-                <img src="assets/berita-1.jpg" alt="Kegiatan Madrasah"
-                     onerror="this.style.display='none'">
-                <div>
-                    <span>KEGIATAN MADRASAH</span>
-                    <h3>Kegiatan Pembelajaran Madrasah</h3>
-                    <p>Berbagai kegiatan pembelajaran untuk mendukung perkembangan peserta didik.</p>
-                </div>
-            </article>
-
-            <article class="news-card">
-                <img src="assets/berita-2.jpg" alt="Kegiatan Siswa"
-                     onerror="this.style.display='none'">
-                <div>
-                    <span>PENGUMUMAN</span>
-                    <h3>Informasi Akademik</h3>
-                    <p>Informasi akademik dan kegiatan pendidikan bagi peserta didik.</p>
-                </div>
-            </article>
-
-            <article class="news-card">
-                <img src="assets/berita-3.jpg" alt="Prestasi Siswa"
-                     onerror="this.style.display='none'">
-                <div>
-                    <span>PRESTASI</span>
-                    <h3>Pengembangan Potensi Siswa</h3>
-                    <p>Mendorong peserta didik untuk mengembangkan bakat dan kemampuannya.</p>
-                </div>
-            </article>
-        </div>
-
-        <div class="center-button">
-            <a href="informasi.html" class="btn btn-gold">Lihat Informasi</a>
-        </div>
+    <section class="section soft-section" id="homeAssessmentSection">
+      <div class="section-heading"><span class="eyebrow">ASESMEN & TUGAS</span><h2>Informasi Asesmen dan Tugas</h2><p>Dokumen asesmen dan informasi tugas terbaru dari madrasah.</p></div>
+      <div class="document-grid" id="homeAssessments"><p class="muted">Memuat informasi tugas...</p></div>
+      <div class="center-button"><a class="btn btn-gold" href="asesmen.html">Lihat Semua Asesmen</a></div>
     </section>
 
     <!-- LAYANAN DIGITAL -->
@@ -250,7 +172,7 @@
         </div>
 
         <div class="tile-grid">
-            <a href="elearning.html" class="tile-card">
+            <a href="spmb.html">SPMB</a><a href="elearning.html" class="tile-card">
                 <span>📚</span>
                 <h3>E-Learning</h3>
                 <p>Materi dan kegiatan pembelajaran.</p>
@@ -289,26 +211,19 @@
     </section>
 
     <!-- GALERI -->
-    <section class="section gallery-section">
-        <div class="section-heading">
-            <span class="eyebrow">GALERI</span>
-            <h2>Dokumentasi Kegiatan Madrasah</h2>
-        </div>
+    <section class="section gallery-section" id="gallerySection">
+ <div class="section-heading"><span class="eyebrow">GALERI</span><h2>Dokumentasi Kegiatan Madrasah</h2></div>
+ <div class="gallery-grid" id="homeGallery"><p class="muted">Dokumentasi kegiatan akan ditampilkan di sini.</p></div>
+</section>
 
-        <div class="gallery-grid">
-            <img src="assets/galeri-1.jpg" alt="Galeri kegiatan 1">
-            <img src="assets/galeri-2.jpg" alt="Galeri kegiatan 2">
-            <img src="assets/galeri-3.jpg" alt="Galeri kegiatan 3">
-            <img src="assets/galeri-4.jpg" alt="Galeri kegiatan 4">
-        </div>
-    </section>
-
+<section class="section spmb-banner"><div><span class="eyebrow">PENERIMAAN MURID BARU</span><h2>Informasi SPMB</h2><p>Ketahui informasi penerimaan murid baru MTs Unggulan Inayatur Rohman.</p></div><a class="btn btn-primary" href="spmb.html">Lihat Informasi SPMB</a></section>
 </main>
 
 <!-- PEMUTAR MUSIK -->
+
 <div class="music-player">
-    <audio id="backgroundMusic" loop>
-        <source src="assets/musik-madrasah.mp3" type="audio/mpeg">
+    <audio id="backgroundMusic" autoplay loop>
+        <source src="assets/mars-madrasah.mp3" type="audio/mpeg">
     </audio>
     <button id="musicToggle" type="button">▶ Putar Musik</button>
 </div>
@@ -322,7 +237,7 @@
     <div>
         <h3>Navigasi</h3>
         <a href="profil.html">Profil</a>
-        <a href="elearning.html">E-Learning</a>
+        <a href="spmb.html">SPMB</a><a href="elearning.html">E-Learning</a>
         <a href="informasi.html">Informasi</a>
         <a href="kontak.html">Kontak</a>
     </div>
@@ -335,6 +250,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.46.2/dist/umd/supabase.js"></script>
 <script src="supabase-config.js"></script>
 <script src="script.js"></script>
+<script src="site-enhancements.js"></script>
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {

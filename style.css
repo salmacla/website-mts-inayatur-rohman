@@ -793,3 +793,24 @@ body.login-page{margin:0;min-height:100vh;background:#087e78;font-family:Nunito,
     background-size: cover;
     background-repeat: no-repeat;
 }
+/* Konten dinamis Beranda dan SPMB */
+.welcome-content{display:grid;grid-template-columns:minmax(180px,280px) 1fr;gap:28px;align-items:center;max-width:1000px;margin:0 auto}
+.welcome-content img{width:100%;max-height:300px;object-fit:cover;border-radius:18px}
+.stats-grid,.news-grid,.gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
+.stat-card,.news-card,.spmb-detail{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.stat-card strong{display:block;font-size:2rem;color:var(--green);font-weight:900}
+.stat-card span{color:var(--muted)}
+.news-card{padding:0;overflow:hidden}
+.news-card img{width:100%;height:180px;object-fit:cover;display:block}
+.news-card div{padding:18px}
+.news-card h3{margin:8px 0}
+.gallery-item{margin:0;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.gallery-item img{width:100%;height:190px;object-fit:cover;display:block}
+.gallery-item figcaption{padding:12px;font-weight:700}
+.spmb-banner{display:flex;justify-content:space-between;align-items:center;gap:20px;background:#eef6f0}
+.spmb-detail{max-width:900px;margin:0 auto;line-height:1.7}
+#homeContentManager .upload-panel{margin:18px 0}
+#homeContentManager h3{margin-top:0}
+@media(max-width:640px){.welcome-content{grid-template-columns:1fr}.welcome-content img{max-width:240px;margin:auto}.spmb-banner{display:block}.spmb-banner .btn{margin-top:12px}}
+
+#welcomeTextPublic{font-style:normal;line-height:1.8}

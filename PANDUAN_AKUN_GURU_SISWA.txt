@@ -1,0 +1,17 @@
+PANDUAN AKUN GURU DAN SISWA
+
+Akun dibuat melalui Dashboard > Kelola Akun setelah admin login dan Edge Function admin-create-user sudah aktif.
+
+Data akun yang perlu dibuat:
+1. Guru: Ermawati, S.Pd. | username: ermawati | peran: Guru | kelas: tidak berlaku
+2. Siswa: Muhammad Iqbal Affandi | username: muhammad.iqbal.affandi | peran: Siswa | kelas: VIII
+3. Siswa: Fitri Yani | username: fitri.yani | peran: Siswa | kelas: VIII
+4. Siswa: Haikal Fikrian Syah | username: haikal.fikrian.syah | peran: Siswa | kelas: VIII
+
+Saat membuat akun siswa, pilih kelas VIII pada kolom Kelas siswa. Untuk akun guru, pilih Guru sehingga kolom kelas tidak diperlukan.
+
+Tentukan kata sandi sementara yang aman dan berbeda untuk setiap akun, lalu sampaikan secara pribadi kepada pemilik akun. Jangan gunakan kata sandi yang sama dengan akun admin.
+
+PENTING: Akun belum otomatis tercipta hanya dengan mengunggah website atau mengubah panduan ini. Pembuatan akun harus dilakukan melalui Dashboard > Kelola Akun setelah Edge Function admin-create-user aktif dan rahasia SUPABASE_SERVICE_ROLE_KEY disimpan pada Supabase Secrets. Jangan menaruh service role key di file website atau membagikannya kepada pengguna.
+
+Setelah akun dibuat, uji login masing-masing akun. Pastikan siswa melihat tugas kelas VIII dan guru dapat mengakses fitur sesuai perannya.

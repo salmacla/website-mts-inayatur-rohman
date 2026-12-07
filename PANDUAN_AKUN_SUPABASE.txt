@@ -1,0 +1,20 @@
+PANDUAN KELOLA AKUN GURU DAN SISWA
+MTs UNGGULAN INAYATUR ROHMAN
+
+Kondisi yang sudah diperiksa: public.profiles memiliki kolom id, full_name, role, username, dan grade. Pada saat pemeriksaan, baru ada satu profil dengan role admin. Akun guru/siswa belum dibuat.
+
+1. Deploy Edge Function bernama admin-create-user dari file supabase/functions/admin-create-user/index.ts.
+2. Pastikan verify_jwt aktif.
+3. Pastikan secret SUPABASE_SERVICE_ROLE_KEY disimpan di pengaturan Secrets milik Edge Function, bukan di website. Jangan bagikan secret tersebut.
+4. Login website menggunakan akun admin yang sudah ada.
+5. Buka Dashboard > Kelola Akun.
+6. Buat akun guru: Ermawati, S.Pd. / username ermawati / role Guru.
+7. Buat akun siswa: Muhammad Iqbal Affandi / muhammad.iqbal.affandi / role Siswa / kelas VIII.
+8. Buat akun siswa: Fitri Yani / fitri.yani / role Siswa / kelas VIII.
+9. Buat akun siswa: Haikal Fikrian Syah / haikal.fikrian.syah / role Siswa / kelas VIII.
+10. Tentukan kata sandi sementara yang berbeda, minimal 8 karakter, dan bagikan langsung kepada masing-masing pengguna. Jangan menaruh kata sandi di SQL atau chat.
+11. Periksa Authentication > Users dan Table Editor > profiles.
+
+Username adalah identitas login internal. Website mengubah username menjadi alamat login internal berformat username@akun.mtsir.sch.id. Alamat ini bukan kotak email untuk menerima pesan.
+
+Jika muncul 401, login ulang sebagai admin. Jika muncul 403, pastikan role akun admin tepat 'admin'. Jika Function not found, pastikan fungsi berhasil dideploy dengan nama persis admin-create-user. Jika profil gagal disimpan, periksa pesan error pada Edge Function dan struktur public.profiles.

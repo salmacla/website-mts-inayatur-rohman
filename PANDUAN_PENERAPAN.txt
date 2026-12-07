@@ -1,0 +1,70 @@
+PANDUAN PENERAPAN WEBSITE MTs UNGGULAN INAYATUR ROHMAN
+VERSI PENYESUAIAN DATABASE SUPABASE
+
+A. KONDISI DATABASE YANG SUDAH DIPERIKSA
+1. profiles sudah memiliki kolom id (uuid), full_name, role, username, dan grade.
+2. Pada saat pemeriksaan, profiles baru berisi 1 pengguna dengan role admin.
+3. page_contents sudah ada dengan id bigint serta kolom page_name, title, content, image_url, is_published, updated_at.
+4. assessments sudah ada dengan id bigint. Migrasi hanya menambahkan kolom pendukung yang belum ada; tipe id tidak diubah.
+5. Bucket E-Learning bersifat privat, foto-madrasah bersifat publik, dan Madrasah File bersifat privat. Migrasi ini tidak mengubah ketiganya.
+
+B. ISI PENYESUAIAN
+1. Pengelolaan slider beranda, sambutan, statistik, berita, galeri, dan SPMB melalui Supabase.
+2. Tugas yang dibuat guru/admin dapat menampilkan informasi ringkas di bagian Asesmen. Publik hanya diberi akses ke kolom pengumuman tugas, bukan tabel jawaban siswa.
+3. Dokumen Asesmen dan PKKM disimpan pada bucket terpisah yang PRIVATE. File yang diterbitkan dibuka menggunakan signed URL sementara selama 1 jam. File draft tidak dapat dibuka publik.
+4. Admin dan guru dapat mengelola dokumen. Admin mengelola halaman website.
+5. Fitur Login dan E-Learning yang sudah ada tidak dimaksudkan untuk diubah oleh migrasi ini.
+6. Musik otomatis tetap mengikuti kebijakan browser; sebagian browser meminta pengguna menekan tombol musik terlebih dahulu.
+
+C. LANGKAH PENERAPAN DATABASE
+1. Cadangkan database dan website yang sedang online.
+2. Buka Supabase > SQL Editor.
+3. Buka dan jalankan SATU KALI file SQL_MIGRASI_KONTEN_WEBSITE.sql dari paket ini. Jangan jalankan file migrasi versi lama.
+4. Jika SQL berhenti karena page_name duplikat pada page_contents, hentikan proses dan kirimkan pesan errornya untuk diperiksa. Jangan menghapus baris secara acak.
+5. Setelah berhasil, buka Storage dan pastikan bucket dokumen-asesmen serta dokumen-pkkm berstatus PRIVATE.
+6. Pastikan bucket E-Learning tetap PRIVATE, foto-madrasah tetap seperti semula, dan bucket Madrasah File tidak berubah.
+7. Jangan mengubah URL proyek atau publishable/anon key pada supabase-config.js. Jangan pernah memasukkan service_role key ke file website.
+
+D. EDGE FUNCTION DAN AKUN GURU/SISWA
+Akun dibuat melalui Dashboard > Kelola Akun setelah Edge Function admin-create-user dideploy. File fungsi ada di:
+supabase/functions/admin-create-user/index.ts
+
+1. Di Supabase > Edge Functions, deploy fungsi admin-create-user dari file di atas. Pastikan verifikasi JWT aktif (verify_jwt = true).
+2. Pastikan SUPABASE_SERVICE_ROLE_KEY tersedia sebagai secret Edge Function di Supabase. Jangan membagikan atau menempelkan key tersebut ke chat atau website.
+3. Login ke website menggunakan akun admin yang sudah ada.
+4. Buka Dashboard > Kelola Akun.
+5. Buat akun berikut satu per satu:
+   - Ermawati, S.Pd. | username ermawati | role Guru
+   - Muhammad Iqbal Affandi | username muhammad.iqbal.affandi | role Siswa | kelas VIII
+   - Fitri Yani | username fitri.yani | role Siswa | kelas VIII
+   - Haikal Fikrian Syah | username haikal.fikrian.syah | role Siswa | kelas VIII
+6. Formulir sudah memilih kelas VIII sebagai pilihan awal untuk akun siswa. Pastikan tetap VIII sebelum menyimpan.
+7. Buat kata sandi sementara yang berbeda dan minimal 8 karakter. Berikan secara pribadi kepada pemilik akun; jangan tulis password di SQL atau chat.
+8. Periksa Supabase > Authentication > Users dan Table Editor > profiles untuk memastikan setiap akun tercatat.
+
+Catatan: akun-akun di atas belum dibuat oleh file ZIP atau SQL. Pembuatan baru terjadi setelah admin mengisi formulir Kelola Akun dan Edge Function berhasil dijalankan.
+
+E. PENERAPAN FILE WEBSITE
+1. Setelah database dan Edge Function siap, cadangkan folder website aktif.
+2. Unggah seluruh isi ZIP ke hosting dengan struktur folder tetap dipertahankan.
+3. Pastikan supabase-config.js masih menunjuk ke proyek Supabase yang sama.
+4. Jangan mengganti atau menghapus halaman login.html, elearning.html, materi.html, maupun konfigurasi Supabase yang sudah benar.
+5. Gunakan HTTPS.
+
+F. DAFTAR UJI
+- Login admin tetap berfungsi.
+- Dashboard menampilkan tab Kelola Akun hanya untuk admin.
+- Admin dapat membuat akun guru dan siswa; siswa dibuat dengan kelas VIII.
+- Akun guru dapat mengelola dokumen Asesmen dan PKKM.
+- Dokumen draft tidak dapat diakses publik; dokumen terbit dapat dibuka dari tautan sementara.
+- Slider dapat ditambah, diedit, dan dihapus.
+- Sambutan, statistik, berita, galeri, dan SPMB tersimpan setelah halaman dimuat ulang.
+- Tugas yang dibuat muncul sebagai informasi ringkas di halaman Asesmen.
+- Login dan E-Learning diuji kembali: login, materi, unggah, edit, dan hapus.
+
+G. BATASAN DAN CATATAN KEAMANAN
+1. Migrasi ini tidak membuat akun Auth secara otomatis.
+2. Migrasi ini tidak mengubah bucket E-Learning, tabel materials, assignments, task_submissions, atau bucket foto-madrasah.
+3. Dokumen pada bucket dokumen-asesmen dan dokumen-pkkm menggunakan signed URL yang kedaluwarsa setelah 1 jam.
+4. Jika sebelumnya pernah menjalankan SQL migrasi lama yang menjadikan bucket dokumen publik, jalankan migrasi penyesuaian ini agar kedua bucket dokumen dikembalikan menjadi PRIVATE.
+5. Jangan menjalankan SQL_AKUN_SISWA_AMAN dari paket lama; kolom username dan grade sudah ada pada tabel profiles yang diperiksa.
